@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eee3df">
+<title>A little scrapbook for Jayatri</title>
+<style>
+:root{--bg:#eee3df;--paper:#fff8f3;--ink:#493b3a;--accent:#a36f73;--muted:#8b7471;}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#8b765a 0.55px,transparent .55px);background-size:7px 7px}
+.cover{min-height:100svh;display:grid;place-items:center;padding:28px 18px;position:relative;overflow:hidden}
+.cover-card{max-width:720px;width:100%;background:var(--paper);padding:clamp(28px,7vw,72px) 24px;text-align:center;border:1px solid #d9cdb8;box-shadow:0 22px 60px #24180d22;position:relative;transform:rotate(-.6deg)}
+.eyebrow{font:11px/1.4 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(42px,9vw,82px);font-weight:normal;line-height:.98;margin:22px 0 14px;letter-spacing:-.045em}
+.subtitle{font-style:italic;font-size:clamp(16px,3vw,21px);color:var(--muted);max-width:520px;margin:0 auto 30px;line-height:1.6}
+.stamp{display:inline-block;border:1px solid var(--accent);color:var(--accent);padding:8px 14px;letter-spacing:.18em;font:11px Arial,sans-serif;transform:rotate(-5deg);margin-bottom:24px}
+.open-btn{border:0;background:var(--ink);color:var(--paper);padding:14px 22px;font:12px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:transform .2s,background .2s}
+.open-btn:hover{transform:translateY(-3px);background:var(--accent)}
+.cover-note{margin-top:25px;color:var(--muted);font-size:13px;font-style:italic}
+.scrapbook{max-width:1120px;margin:auto;padding:76px 20px 90px}
+.section-head{text-align:center;margin-bottom:42px}
+.section-head h2{font-weight:normal;font-size:clamp(34px,6vw,54px);margin:10px 0}
+.section-head p{font-style:italic;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 28px;align-items:start}
+.polaroid{background:#fffdf7;padding:12px 12px 18px;box-shadow:0 8px 22px #20170f20;position:relative;transform:rotate(var(--tilt));transition:transform .25s,box-shadow .25s;max-width:330px;margin:0 auto;width:100%}
+.polaroid:hover{transform:rotate(0) translateY(-5px);box-shadow:0 18px 30px #20170f2c}
+.photo-button{border:0;padding:0;background:#e7dfd2;display:block;width:100%;cursor:zoom-in;overflow:hidden;aspect-ratio:4/4.6}
+.photo-button img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.86) sepia(.08)}
+figcaption{font-size:15px;line-height:1.45;text-align:center;margin:13px 4px 0;font-style:italic;color:#514638}
+.video-frame{aspect-ratio:4/4.6;background:#e7dfd2;overflow:hidden}.video-frame video{width:100%;height:100%;object-fit:cover;display:block}.tape{position:absolute;width:54px;height:17px;background:#d6c49a99;top:-7px;left:calc(50% - 27px);transform:rotate(-4deg)}
+.letter-wrap{padding:72px 18px 100px}
+.letter{max-width:720px;margin:auto;background:var(--paper);padding:clamp(28px,6vw,58px);box-shadow:0 18px 50px #20170f20;border:1px solid #d9cdb8;position:relative}
+.letter h2{font-weight:normal;font-size:clamp(32px,5vw,48px);margin:8px 0 24px}
+.letter p{font-size:18px;line-height:1.85;margin:0 0 16px}
+.sign{font-style:italic;color:var(--accent);font-size:21px;margin-top:26px}
+footer{text-align:center;padding:25px;color:var(--muted);font:11px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.lightbox{position:fixed;inset:0;background:#120f0deF;display:none;place-items:center;padding:20px;z-index:5}
+.lightbox.open{display:grid}.lightbox img{max-width:min(92vw,900px);max-height:86vh;object-fit:contain;box-shadow:0 10px 50px #0008}.close{position:absolute;right:20px;top:15px;color:white;background:transparent;border:0;font-size:34px;cursor:pointer}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 14px}.scrapbook{padding-top:56px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr;gap:28px}.polaroid{max-width:310px}.letter p{font-size:16px}}
+</style>
+</head>
+<body>
+<section class="cover">
+ <div class="cover-card">
+  <div class="eyebrow">A little something, just for you</div>
+  <div class="stamp">NEW YEAR · 2027</div>
+  <h1>Jayatri</h1>
+  <p class="subtitle">A few little moments, saved here because they mean something.</p>
+  <button class="open-btn" id="openBook">Open your scrapbook</button>
+  <div class="cover-note">A few photographs. A few words. A whole lot of memories.</div>
+ </div>
+</section>
+<main id="book" hidden>
+ <section class="scrapbook">
+  <header class="section-head reveal"><div class="eyebrow">Collected moments · kept close</div><h2>Little pieces of us</h2><p>Every picture has a story. Here's a page from mine.</p></header>
+  <div class="grid"><figure class="polaroid" style="--tilt:2deg">
+              <button class="photo-button" aria-label="View memory 2" data-src="assets/memory-02.webp">
+                <img src="assets/memory-02.webp" loading="lazy" alt="Memory 2 with Jayatri">
+              </button>
+              <figcaption>The café I couldn't make it to, but still wanted a little piece of the moment.</figcaption>
+              <span class="tape"></span>
+            </figure>
+<figure class="polaroid" style="--tilt:-1deg">
+              <button class="photo-button" aria-label="View memory 3" data-src="assets/memory-03.webp">
+                <img src="assets/memory-03.webp" loading="lazy" alt="Memory 3 with Jayatri">
+              </button>
+              <figcaption>My unforgettable birthday — one of those days I'll always keep close.</figcaption>
+              <span class="tape"></span>
+            </figure>
+<figure class="polaroid" style="--tilt:3deg">
+              <button class="photo-button" aria-label="View memory 4" data-src="assets/memory-04.webp">
+                <img src="assets/memory-04.webp" loading="lazy" alt="Memory 4 with Jayatri">
+              </button>
+              <figcaption>Just a random little picture of you.</figcaption>
+              <span class="tape"></span>
+            </figure>
+<figure class="polaroid" style="--tilt:-2deg">
+              <button class="photo-button" aria-label="View memory 5" data-src="assets/memory-05.webp">
+                <img src="assets/memory-05.webp" loading="lazy" alt="Memory 5 with Jayatri">
+              </button>
+              <figcaption>A dressed-up moment, looking lovely as always.</figcaption>
+              <span class="tape"></span>
+            </figure>
+<figure class="polaroid" style="--tilt:1deg">
+              <button class="photo-button" aria-label="View memory 6" data-src="assets/memory-06.webp">
+                <img src="assets/memory-06.webp" loading="lazy" alt="Memory 6 with Jayatri">
+              </button>
+              <figcaption>A festive little memory filled with colour and good vibes.</figcaption>
+              <span class="tape"></span>
+            </figure>
+<figure class="polaroid" style="--tilt:-3deg">
+              <button class="photo-button" aria-label="View memory 7" data-src="assets/memory-07.webp">
+                <img src="assets/memory-07.webp" loading="lazy" alt="Memory 7 with Jayatri">
+              </button>
+              <figcaption>A little glimpse of the memories collected along the way.</figcaption>
+              <span class="tape"></span>
+            </figure>
+<figure class="polaroid" style="--tilt:2deg">
+              <button class="photo-button" aria-label="View memory 8" data-src="assets/memory-08.webp">
+                <img src="assets/memory-08.webp" loading="lazy" alt="Memory 8 with Jayatri">
+              </button>
+              <figcaption>your birthday — a day all about celebrating you.</figcaption>
+              <span class="tape"></span>
+            </figure>
+<figure class="polaroid" style="--tilt:-1deg">
+              <button class="photo-button" aria-label="View memory 9" data-src="assets/memory-09.webp">
+                <img src="assets/memory-09.webp" loading="lazy" alt="Memory 9 with Jayatri">
+              </button>
+              <figcaption>Another lovely frame from her special day.</figcaption>
+              <span class="tape"></span>
+            </figure>
+<figure class="polaroid" style="--tilt:3deg">
+              <button class="photo-button" aria-label="View memory 10" data-src="assets/memory-10.webp">
+                <img src="assets/memory-10.webp" loading="lazy" alt="Memory 10 with Jayatri">
+              </button>
+              <figcaption>A random picture of you and my sister, a sweet little memory together.</figcaption>
+              <span class="tape"></span>
+            </figure>
+<figure class="polaroid" style="--tilt:-2deg">
+              <button class="photo-button" aria-label="View memory 11" data-src="assets/memory-11.webp">
+                <img src="assets/memory-11.webp" loading="lazy" alt="Memory 11 with Jayatri">
+              </button>
+              <figcaption>My birthday, made extra special by the way she celebrated it.</figcaption>
+              <span class="tape"></span>
+            </figure><figure class="polaroid" style="--tilt:2deg">
+              <button class="photo-button" aria-label="View scrapbook photo" data-src="assets/pawffe-cafe.webp">
+                <img src="assets/pawffe-cafe.webp" loading="lazy" alt="A scrapbook memory with Jayatri">
+              </button>
+              <figcaption>A random café moment I couldn't be there for, but still wanted to remember.</figcaption>
+              <span class="tape"></span>
+            </figure>
+<figure class="polaroid" style="--tilt:2deg">
+              <button class="photo-button" aria-label="View scrapbook photo" data-src="assets/quiet-moment.webp">
+                <img src="assets/quiet-moment.webp" loading="lazy" alt="A scrapbook memory with Jayatri">
+              </button>
+              <figcaption>The funniest picture — this one never fails to make all smile.</figcaption>
+              <span class="tape"></span>
+            </figure>
+<figure class="polaroid video-polaroid" style="--tilt:-2deg">
+              <div class="video-frame">
+                <video controls preload="metadata" playsinline>
+                  <source src="assets/memory-video-01.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+              <figcaption>The trip video — one of the best memories of 2026.</figcaption>
+              <span class="tape"></span>
+            </figure>
+<figure class="polaroid video-polaroid" style="--tilt:-2deg">
+              <div class="video-frame">
+                <video controls preload="metadata" playsinline>
+                  <source src="assets/memory-video-02.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+              <figcaption>More trip moments — definitely among the best of 2026.</figcaption>
+              <span class="tape"></span>
+            </figure>
+</div>
+ </section>
+ <section class="letter-wrap">
+  <article class="letter reveal">
+   <div class="eyebrow">A note for the year ahead</div>
+   <h2>Before 2027 begins…</h2>
+   <p>Some people become part of our favourite memories without even trying. A simple outing, a shared laugh or a random photograph can hold a feeling that is hard to put into words.</p><p>I wanted to keep a few of those moments together here — not because every picture is perfect, but because each one reminds me of a little piece of time worth remembering.</p><p>May 2027 bring you happiness, calm days, exciting beginnings and countless reasons to smile. I hope the year gives you beautiful moments, and I hope some of them become memories we get to look back on together.</p>
+   <div class="sign">With love and good wishes ✦</div>
+  </article>
+ </section>
+ <footer>Made with memories · 2027</footer>
+</main>
+<div class="lightbox" id="lightbox"><button class="close" id="closeLightbox" aria-label="Close">×</button><img id="lightboxImage" alt="Expanded scrapbook memory"></div>
+<script>
+const openBtn=document.getElementById('openBook'), book=document.getElementById('book');
+openBtn.addEventListener('click',()=>{book.hidden=false;book.scrollIntoView({behavior:'smooth'});});
+const lb=document.getElementById('lightbox'), lbi=document.getElementById('lightboxImage');
+document.querySelectorAll('.photo-button').forEach(b=>b.addEventListener('click',()=>{lbi.src=b.dataset.src;lb.classList.add('open')}));
+document.getElementById('closeLightbox').addEventListener('click',()=>lb.classList.remove('open'));
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body></html>
